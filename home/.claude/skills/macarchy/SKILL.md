@@ -71,6 +71,7 @@ this list live, from `skhdrc`.
 | `hotkey-check` | hotkey collisions with macOS, Raycast and Handy |
 | `ws "..."` / `ws -x "..."` / `ws --voice` | plain-English desktop control; dry-run unless `-x` or `MACARCHY_AGENT_EXECUTE=true` |
 | `macarchy-restart` | restart yabai, borders, SketchyBar and skhd, each on its own (what `shift + alt - r` runs); `--yabai`, `--borders`, `--bar`, `--skhd` for one |
+| `macarchy-pause` | turn off yabai, skhd, SketchyBar and borders without uninstalling; `--wm` for yabai and skhd only, `--resume` to turn them back on. While paused, `macarchy-doctor` reports them as not running |
 | `macarchy-rescue` | move off-screen windows back on screen; restarts nothing (yabairc runs it after display changes and wake). `--relaunch` also quits and reopens an app whose window will not move |
 
 Popups open in `MACARCHY_TERMINAL` as a floating window; yabai floats them

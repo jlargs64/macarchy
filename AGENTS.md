@@ -20,7 +20,7 @@ into `$HOME` only when its component is in `MACARCHY_COMPONENTS`.
 
 | Component | Owns | Notes |
 |---|---|---|
-| `core` | `home/.config/macarchy/{lib.sh,components.sh,config.example}`, `bin/macarchy-{update,doctor,uninstall,popup}`, `home/.claude/**`, anything not matched below | always installed |
+| `core` | `home/.config/macarchy/{lib.sh,components.sh,config.example}`, `bin/macarchy-{update,doctor,uninstall,popup,pause}`, `home/.claude/**`, anything not matched below | always installed |
 | `themes` | `home/.config/theme/**` (bin/, hooks/, lib/, themes/), `home/.config/raycast/**`, `home/.local/bin/theme-*` | `theme-set`, `theme-pick`, `theme-bg*`, `theme-port`, `theme-new`, `theme-wallpaper*` |
 | `wm` | `home/.config/yabai/yabairc`, `home/.config/skhd/skhdrc`, `bin/macarchy-center`, `theme/bin/hotkey-check` | yabai + skhd, no scripting addition |
 | `bar` | `home/.config/sketchybar/**` | needs `themes` |
@@ -96,6 +96,7 @@ environment override for `theme-img`, not a config line.
 | `hotkey-check` | collisions between skhd, macOS, Raycast and Handy hotkeys |
 | `ws [-x] "..."` / `ws --voice` | the on-device workspace agent; dry-run unless `MACARCHY_AGENT_EXECUTE=true` |
 | `macarchy-restart [--yabai\|--borders\|--bar\|--skhd\|--throttle]` | restart each service on its own; `shift + alt - r` |
+| `macarchy-pause [--wm] [--resume]` | stop the services (`--wm`: only yabai and skhd) and start them again; links and config stay |
 | `macarchy-rescue [--dry-run\|--relaunch]` | move windows off every display back; run by yabairc after display changes and wake. A failed move posts a notification; `--relaunch` quits and reopens that app |
 | `macarchy-uninstall [--dry-run ...]` | remove the links, restore `.pre-macarchy` files |
 

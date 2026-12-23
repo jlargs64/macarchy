@@ -206,19 +206,21 @@ echo "  $linked linked, $pruned pruned"
 
 # 4. Reload what changed
 touched() { grep -q "^$1" <<<"$changed"; }
+# a restart would start a service turned off with macarchy-pause
+running() { pgrep -x -u "$(id -u)" "$1" >/dev/null 2>&1; }
 
 echo "==> Reloading"
 reloaded=0
-if touched home/.config/sketchybar/ && command -v sketchybar >/dev/null 2>&1; then
+if touched home/.config/sketchybar/ && running sketchybar; then
   sketchybar --reload && echo "  sketchybar" && reloaded=1
 fi
-if touched home/.config/skhd/ && command -v skhd >/dev/null 2>&1; then
+if touched home/.config/skhd/ && running skhd; then
   skhd --reload && echo "  skhd" && reloaded=1
 fi
-if touched home/.config/yabai/ && command -v yabai >/dev/null 2>&1; then
+if touched home/.config/yabai/ && running yabai; then
   yabai --restart-service && echo "  yabai" && reloaded=1
 fi
-if touched home/.config/borders/ && command -v brew >/dev/null 2>&1; then
+if touched home/.config/borders/ && running borders && command -v brew >/dev/null 2>&1; then
   brew services restart borders >/dev/null && echo "  borders" && reloaded=1
 fi
 if touched home/.config/theme/ && [ -e "$HOME/.config/theme/current" ]; then

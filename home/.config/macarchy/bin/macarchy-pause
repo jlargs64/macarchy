@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# macarchy-pause -- turn the desktop off and back on without uninstalling.
+#
+# Usage:
+#   macarchy-pause                stop yabai, borders, SketchyBar and skhd
+#   macarchy-pause --wm           stop only yabai and skhd (to try another window manager)
+#   macarchy-pause --resume       start every installed service again
+#
+# Links, config and theme stay as they are. No hotkey: skhd is off while
+# paused, so nothing could resume it. macarchy-restart also ends a pause.
+set -uo pipefail
+
+BIN="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)"
+# shellcheck disable=SC1091
+. "$BIN/../lib.sh"
+# shellcheck disable=SC1091
+. "$BIN/../components.sh"
+
+ACTION=stop WM_ONLY=0 FAILED=0
+for a in "$@"; do
+  case "$a" in
+    --wm) WM_ONLY=1 ;;
+    --resume) ACTION=start ;;
+    -h | --help)
+      sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *)
+      echo "macarchy-pause: unknown argument: $a" >&2
+      exit 2
+      ;;
+  esac
+done
+
+# service <component> <process> <command...>
+service() {
+  macarchy_has "$1" && command -v "$2" >/dev/null 2>&1 || return 0
+  local name="$2" state=stop
+  shift 2
+  if ! "$@" >/dev/null 2>&1; then
+    # stopping a stopped service, or starting a running one, also exits non-zero
+    pgrep -x -u "$(id -u)" "$name" >/dev/null 2>&1 && state=start
+    if [ "$state" != "$ACTION" ]; then
+      FAILED=1
+      printf '%-10s FAILED: %s\n' "$name" "$*"
+      return
+    fi
+  fi
+  printf '%-10s %s\n' "$name" "$([ "$ACTION" = stop ] && echo off || echo on)"
+}
+
+service wm yabai yabai "--$ACTION-service"
+if [ "$WM_ONLY" = 0 ]; then
+  service borders borders brew services "$ACTION" borders
+  # one started from bordersrc instead of brew services
+  [ "$ACTION" = stop ] && macarchy_has borders && pkill -x borders
+  service bar sketchybar brew services "$ACTION" sketchybar
+fi
+# last: this may be running from a skhd hotkey
+service wm skhd skhd "--$ACTION-service"
+
+[ "$ACTION" = start ] || echo "Turn it back on with: macarchy-pause --resume"
+exit "$FAILED"

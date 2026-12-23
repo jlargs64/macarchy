@@ -414,6 +414,16 @@ SketchyBar from the last seven days, checks that the signals `yabairc` adds are
 loaded (a yabai that lost them is running but not doing anything), and counts
 windows that sit off every display.
 
+## Turning it off for a while
+
+`macarchy-pause` stops yabai, skhd, SketchyBar and JankyBorders;
+`macarchy-pause --resume` starts every installed one again. Links, config and
+theme stay as they are. Hotkeys are off while paused, so resume from a terminal.
+
+To try another window manager, `macarchy-pause --wm` stops only yabai and skhd.
+Quit the other one before resuming, or both will tile. `macarchy-restart` ends
+a pause too, and `macarchy-doctor` reports paused services as not running.
+
 ## Space indicators in the bar
 
 The bar shows Spaces as plain numbers, Omarchy-style, each on the display it

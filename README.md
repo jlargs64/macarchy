@@ -410,6 +410,12 @@ docs/                        long-form documentation
 AGENTS.md                    the map for coding agents working on this repo (CLAUDE.md points at it)
 ```
 
+## Turning it off
+
+`macarchy-pause` stops yabai, skhd, the bar and the borders without
+uninstalling anything; `macarchy-pause --resume` brings them back. `--wm` stops
+only yabai and skhd, for trying another window manager.
+
 ## Working on it
 
 ```sh
